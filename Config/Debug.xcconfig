@@ -1,0 +1,8 @@
+// 시뮬레이터 기본값. 실물 iPhone은 Git에서 제외된 Local.xcconfig로 호스트만 바꾼다.
+MARKET_API_HOST = 127.0.0.1
+MARKET_API_PORT = 4173
+
+#include? "Local.xcconfig"
+
+// xcconfig에서 //가 주석으로 해석되지 않도록 빈 변수 확장을 사이에 둔다.
+MARKET_API_BASE_URL = http:/$()/$(MARKET_API_HOST):$(MARKET_API_PORT)

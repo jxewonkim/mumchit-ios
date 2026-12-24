@@ -1,0 +1,46 @@
+app = "your-market-proxy-app"
+primary_region = "nrt"
+
+kill_signal = "SIGTERM"
+kill_timeout = 50
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  MUMCHIT_PRODUCTION = "1"
+  MUMCHIT_UPSTREAM_TIMEOUT_SECONDS = "6"
+  MUMCHIT_MARKET_CACHE_SECONDS = "5"
+  MUMCHIT_STALE_CACHE_SECONDS = "300"
+  MUMCHIT_RETRY_BACKOFF_SECONDS = "3"
+  MUMCHIT_CLIENT_IP_HEADER = "Fly-Client-IP"
+  MUMCHIT_CLIENT_REQUESTS_PER_MINUTE = "60"
+  MUMCHIT_CLIENT_REQUEST_BURST = "10"
+  MUMCHIT_GLOBAL_REQUESTS_PER_MINUTE = "300"
+  MUMCHIT_GLOBAL_REQUEST_BURST = "40"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 4
+    hard_limit = 8
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    timeout = "2s"
+    protocol = "http"
+    path = "/healthz"
+    headers = { X-Forwarded-Proto = "https" }
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,0 +1,62 @@
+{
+  "verifiedAt": "2026-09-07",
+  "coverageThrough": "2026-12-31",
+  "events": [
+    {
+      "id": "cpi-2026-09-11",
+      "title": "미국 소비자물가지수(CPI)",
+      "localDateTime": "2026-09-11T08:30:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 노동통계국",
+      "sourceURL": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "cpi-2026-10-14",
+      "title": "미국 소비자물가지수(CPI)",
+      "localDateTime": "2026-10-14T08:30:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 노동통계국",
+      "sourceURL": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "cpi-2026-11-10",
+      "title": "미국 소비자물가지수(CPI)",
+      "localDateTime": "2026-11-10T08:30:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 노동통계국",
+      "sourceURL": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "cpi-2026-12-10",
+      "title": "미국 소비자물가지수(CPI)",
+      "localDateTime": "2026-12-10T08:30:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 노동통계국",
+      "sourceURL": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    },
+    {
+      "id": "fomc-2026-09-16",
+      "title": "미국 FOMC 금리 결정",
+      "localDateTime": "2026-09-16T14:00:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 연방준비제도",
+      "sourceURL": "https://www.federalreserve.gov/newsevents/2026-september.htm"
+    },
+    {
+      "id": "fomc-2026-10-28",
+      "title": "미국 FOMC 금리 결정",
+      "localDateTime": "2026-10-28T14:00:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 연방준비제도",
+      "sourceURL": "https://www.federalreserve.gov/newsevents/2026-october.htm"
+    },
+    {
+      "id": "fomc-2026-12-09",
+      "title": "미국 FOMC 금리 결정",
+      "localDateTime": "2026-12-09T14:00:00",
+      "timeZone": "America/New_York",
+      "sourceName": "미 연방준비제도",
+      "sourceURL": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!server.py
+!gunicorn.conf.py
+!requirements.txt
+!market_events.json

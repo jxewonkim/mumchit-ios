@@ -1,0 +1,2 @@
+// 배포한 HTTPS 프록시 주소로 바꾼다.
+MARKET_API_BASE_URL = https:/$()/your-market-proxy.example.com

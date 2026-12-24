@@ -1,0 +1,6 @@
+.env
+/Config/Local.xcconfig
+.DS_Store
+__pycache__/
+*.py[cod]
+xcuserdata/
