@@ -1,67 +1,67 @@
-# 멈칫멈칫
+# Mumchit Mumchit
 
-주식 주문을 넣기 전에 90초 동안 멈추고, 매매 충동과 원래 계획을 돌아보는 iOS 앱입니다.
+An iOS app that makes you pause for 90 seconds before placing a stock order and look back at your trading impulse and your original plan. The name is Korean for "hesitating", and the app's interface is in Korean.
 
-## 상태
+## Status
 
-출시 준비 중이며 App Store에는 아직 없습니다. 앱 차단 기능에 쓰는 Family Controls는 App Store와 TestFlight로 배포하기 전에 Apple의 배포 권한 승인을 받아야 합니다. AI 코딩 에이전트를 활용해 만들었습니다.
+In preparation for release and not on the App Store yet. Family Controls, which the app blocking feature uses, requires Apple's approval of the distribution entitlement before the app can be distributed through the App Store and TestFlight. Built with AI coding agents.
 
-## 해결하려는 문제
+## The problem
 
-급등이나 급락을 본 직후에는 계획에 없던 주문을 넣기 쉽습니다. 이 앱은 주문을 금지하거나 종목을 추천하지 않습니다. 먼저 멈추게 한 뒤 충동의 이유와 강도, 하려던 주문, 장 전 계획에 있었는지를 묻고 "주문 진행"과 "오늘은 보류" 중 하나를 사용자가 직접 고르게 합니다.
+Right after seeing a sharp rise or fall, it is easy to place an order you had not planned. This app does not prohibit orders or recommend stocks. It makes you pause first, then asks about the reason for the impulse, how strong it is, the order you were about to place, and whether it was in your pre-market plan. You then choose either "Proceed with the order" or "Hold off for today" yourself.
 
-## 핵심 동작 방식
+## How it works
 
-- **90초 브레이크**: 홈 화면의 버튼을 누르면 질문 없이 바로 시작합니다. 진행 중에 30초씩 늘릴 수 있고, 타이머가 끝나야 충동과 계획을 점검하는 화면이 열립니다. 중간에 직접 종료할 수도 있습니다.
-- **시각 기준 타이머**: 종료 예정 시각을 저장하고 남은 시간을 계산합니다. 앱을 벗어나거나 종료했다가 돌아와도 이어지며, Live Activity로 잠금 화면과 Dynamic Island에 남은 시간을 표시합니다.
-- **실제로 본 시간만 기록**: 타이머 완료 여부와 앱 화면을 보고 있던 시간을 구분합니다. 백그라운드에 있던 시간은 더하지 않고 부분 기록으로 표시합니다.
-- **기기 안에 저장**: 답변과 결정은 SwiftData로, 진행 중인 상태와 가릴 앱 선택은 UserDefaults로 기기에 저장합니다. 앱이 서버로 보내는 요청은 시장 정보 조회(GET) 하나이며, 답변은 담지 않습니다.
-- **앱 차단(선택)**: 사용자가 Screen Time 권한을 승인하고 고른 앱, 카테고리, 웹사이트를 브레이크 동안 가립니다.
-- **빠른 진입**: 위젯, 제어센터 컨트롤(iOS 18 이상), Siri와 단축어에서 브레이크를 시작합니다.
-- **시장판**: Python 서버가 토스증권 Open API 응답을 정리해 장 운영 상태, 지수, 환율, 수급, 거래대금 상위 종목 등을 전달합니다. API 키는 서버 환경변수에만 둡니다. 서버는 응답을 캐시하고, 인증이 거부되면 최소 5분 동안 재요청하지 않습니다.
+- **90-second break**: tapping the button on the home screen starts the break immediately, with no questions. You can extend it by 30 seconds at a time while it runs. The screen for reviewing your impulse and plan opens only after the timer ends. You can also end the break partway through.
+- **Clock-based timer**: the app stores the scheduled end time and calculates the time remaining. The timer carries on if you leave or quit the app and come back, and a Live Activity shows the time remaining on the Lock Screen and Dynamic Island.
+- **Only time actually viewed is recorded**: the app separates whether the timer finished from how long you had the app on screen. Time in the background is not added, and the session is marked as a partial record.
+- **Stored on the device**: answers and decisions are stored on the device with SwiftData, and the in-progress state and the selection of apps to block with UserDefaults. The only request the app sends to a server is a market information lookup (GET), which does not contain your answers.
+- **App blocking (optional)**: if you grant Screen Time permission, the apps, categories, and websites you choose are blocked during the break.
+- **Quick access**: start a break from a widget, a Control Center control (iOS 18 or later), Siri, or Shortcuts.
+- **Market board**: a Python server organizes responses from the Toss Securities Open API and delivers market session status, indices, exchange rates, investor flows, top stocks by trading value, and more. API keys are kept only in server environment variables. The server caches responses and, if authentication is rejected, does not retry for at least 5 minutes.
 
-## 폴더 구조
+## Folder structure
 
 ```text
-MumchitMumchit/              iOS 앱 (App, Core, Data, Features, Resources)
-MumchitMumchitLiveActivity/  위젯, 제어센터 컨트롤, Live Activity
-MumchitMumchitTests/, MumchitMumchitUITests/  앱 단위 테스트와 UI 테스트
-Config/, project.yml         시장 서버 주소 설정, XcodeGen 프로젝트 정의
-server.py                    시장 정보 서버 (로컬 실행은 표준 라이브러리만 사용)
-market_events.json           미국 CPI와 FOMC 일정 (미 노동통계국, 연방준비제도 공개 일정)
-tests/                       서버 테스트
-Dockerfile, fly.toml         운영 컨테이너와 배포 설정 예시
+MumchitMumchit/              iOS app (App, Core, Data, Features, Resources)
+MumchitMumchitLiveActivity/  Widget, Control Center control, Live Activity
+MumchitMumchitTests/, MumchitMumchitUITests/  App unit tests and UI tests
+Config/, project.yml         Market server address settings, XcodeGen project definition
+server.py                    Market information server (local runs use only the standard library)
+market_events.json           US CPI and FOMC schedule (public schedules from the US Bureau of Labor Statistics and the Federal Reserve)
+tests/                       Server tests
+Dockerfile, fly.toml         Example production container and deployment configuration
 ```
 
-## 실행 방법
+## Running it
 
-### 앱
+### App
 
-iOS 26.4 SDK 이상이 들어 있는 Xcode가 필요하며, 앱의 최소 지원 버전은 iOS 17입니다.
+You need a version of Xcode that includes the iOS 26.4 SDK or later. The app's minimum supported version is iOS 17.
 
-1. `MumchitMumchit.xcodeproj`를 열고 `MumchitMumchit` 스킴을 iPhone 시뮬레이터에서 실행합니다. `project.yml`을 고쳤다면 `xcodegen generate`로 프로젝트를 다시 만듭니다.
-2. 실물 iPhone에서는 개발 팀과 번들 ID를 본인 것으로 바꿉니다. 로컬 서버에 연결하려면 `Config/Local.xcconfig.example`을 `Config/Local.xcconfig`로 복사해 Mac의 호스트 이름을 적고, 신뢰할 수 있는 네트워크에서만 서버를 `MUMCHIT_HOST=0.0.0.0`으로 실행합니다.
-3. Release 빌드에서 시장판을 쓰려면 `Config/Release.xcconfig`의 예시 주소를 배포한 서버 주소로 바꿉니다.
+1. Open `MumchitMumchit.xcodeproj` and run the `MumchitMumchit` scheme in an iPhone simulator. If you edited `project.yml`, regenerate the project with `xcodegen generate`.
+2. On a physical iPhone, change the development team and bundle ID to your own. To connect to a local server, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and enter your Mac's host name. Run the server with `MUMCHIT_HOST=0.0.0.0` only on a network you trust.
+3. To use the market board in a Release build, replace the example address in `Config/Release.xcconfig` with the address of your deployed server.
 
-브레이크와 기록은 서버 없이도 동작합니다.
+Breaks and records work without the server.
 
-### 서버
+### Server
 
-Python 3.11 이상과 본인이 발급받은 토스증권 Open API의 `TOSS_CLIENT_ID`, `TOSS_CLIENT_SECRET`이 필요합니다.
+You need Python 3.11 or later and your own `TOSS_CLIENT_ID` and `TOSS_CLIENT_SECRET` issued for the Toss Securities Open API.
 
 ```bash
-cp .env.example .env        # 발급받은 두 값을 입력합니다
+cp .env.example .env        # enter the two values you were issued
 set -a; source .env; set +a
 python3 server.py           # http://127.0.0.1:4173/api/market-monitor
 ```
 
-서버 테스트는 `python3 -m unittest discover -s tests -v`로 실행하며, 가짜 응답을 사용하므로 키가 필요하지 않습니다. `fly.toml`의 앱 이름은 예시 값입니다.
+Run the server tests with `python3 -m unittest discover -s tests -v`. They use fake responses, so no keys are needed. The app name in `fly.toml` is an example value.
 
-## 한계
+## Limitations
 
-- 투자 조언이 아니며 수익이나 손실 방지를 보장하지 않습니다. 시장판은 참고 정보이고 지연되거나 일부가 빠질 수 있습니다.
-- [토스증권 Open API 약관](https://home.tossinvest.com/ko/terms/v2?id=752)(2026년 8월 12일 개정) 제5조는 시세를 본인의 매매 목적으로만 쓰고 제3자에게 제공하지 않도록 정합니다. 시장판을 여러 사용자에게 제공하려면 시세 제공 권한을 따로 확보해야 합니다.
-- 저장소의 서버 코드에는 사용자 인증이 없고 요청 수 제한만 있습니다. 인터넷에 공개하려면 인증을 추가해야 합니다.
-- 서버 테스트 46개 가운데 7개는 현재 실패합니다. 요청 횟수와 선택 항목의 응답을 확인하는 테스트입니다.
-- 앱 차단은 실물 iPhone에서 확인해야 합니다. 앱이 백그라운드에 있을 때 타이머가 끝나면 차단은 앱을 다시 열 때 풀립니다.
-- 경제 일정은 자동 수집하지 않으며 2026년 12월까지만 들어 있습니다.
+- This is not investment advice and does not guarantee profits or protection from losses. The market board is for reference only, and its data may be delayed or partly missing.
+- Article 5 of the [Toss Securities Open API terms](https://home.tossinvest.com/ko/terms/v2?id=752) (in Korean; amended August 12, 2026) stipulates that market data may be used only for your own trading and may not be provided to third parties. To offer the market board to multiple users, you must separately secure the right to provide market data.
+- The server code in this repository has no user authentication, only request rate limiting. You must add authentication before exposing it to the internet.
+- 7 of 46 server tests currently fail. They are the tests that check request counts and responses for optional items.
+- App blocking has to be checked on a physical iPhone. If the timer ends while the app is in the background, blocking is lifted when you reopen the app.
+- The economic calendar is not collected automatically and only runs through December 2026.
