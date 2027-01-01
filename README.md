@@ -2,6 +2,14 @@
 
 An iOS app that makes you pause for 90 seconds before placing a stock order and look back at your trading impulse and your original plan. The name is Korean for "hesitating", and the app's interface is in Korean.
 
+<p>
+  <img src="docs/screenshots/home-start-button.png" width="240" alt="Home screen: a large round red button that starts a break, with buttons for market status and past breaks below it">
+  <img src="docs/screenshots/break-timer.png" width="240" alt="Break screen: 49 seconds left on the timer, with buttons to add 30 seconds, record your state of mind, or end the break">
+  <img src="docs/screenshots/checkout-decision.png" width="240" alt="Checkout screen: impulse score going from 8 to 3, a question about the pre-market plan, and buttons to proceed with the order or hold off for today">
+</p>
+
+Screenshots were taken in the iOS simulator with sample answers.
+
 ## Status
 
 In preparation for release and not on the App Store yet. Family Controls, which the app blocking feature uses, requires Apple's approval of the distribution entitlement before the app can be distributed through the App Store and TestFlight. Built with AI coding agents.
@@ -12,7 +20,7 @@ Right after seeing a sharp rise or fall, it is easy to place an order you had no
 
 ## How it works
 
-- **90-second break**: tapping the button on the home screen starts the break immediately, with no questions. You can extend it by 30 seconds at a time while it runs. The screen for reviewing your impulse and plan opens only after the timer ends. You can also end the break partway through.
+- **90-second break**: tapping the button on the home screen starts the break immediately, with no questions. You can extend it by 30 seconds at a time while it runs. You can record your state of mind while the timer runs, but the checkout screen, where you review your plan and decide, opens only after the timer ends. You can also end the break partway through.
 - **Clock-based timer**: the app stores the scheduled end time and calculates the time remaining. The timer carries on if you leave or quit the app and come back, and a Live Activity shows the time remaining on the Lock Screen and Dynamic Island.
 - **Only time actually viewed is recorded**: the app separates whether the timer finished from how long you had the app on screen. Time in the background is not added, and the session is marked as a partial record.
 - **Stored on the device**: answers and decisions are stored on the device with SwiftData, and the in-progress state and the selection of apps to block with UserDefaults. The only request the app sends to a server is a market information lookup (GET), which does not contain your answers.
